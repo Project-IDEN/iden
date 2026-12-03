@@ -42,7 +42,7 @@ services:
     restart: unless-stopped
 
   redis:
-    image: redis:8.10.3-alpine
+    image: redis:8.12.0-alpine
     # Redis holds every live session, and a session id is the cookie — so read
     # access to it is read access to every signed-in account. cloudflared shares
     # this network and is a third-party image.
