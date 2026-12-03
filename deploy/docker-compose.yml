@@ -21,7 +21,7 @@ services:
     # Bookworm on purpose. Deployments before Phase 5 ran pgvector/pgvector:pg18,
     # which is bookworm too; moving an existing data volume to a newer glibc
     # changes how text sorts and quietly invalidates every text index.
-    image: postgres:18.6-bookworm
+    image: postgres:19.0-bookworm
     environment:
       POSTGRES_USER: iden
       # Defaulted so `up` with no .env still works on a laptop, and named here so
