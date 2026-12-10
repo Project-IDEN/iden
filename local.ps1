@@ -25,9 +25,11 @@ function Invoke-Compose {
     -f deploy/docker-compose.kiosk.yml @args
 }
 
+# 127.0.0.1, not localhost: Windows PowerShell tries ::1 first, and the provider
+# listens only on IPv4, so that attempt uses up the whole timeout.
 function Test-Provider {
   try {
-    Invoke-WebRequest http://localhost:8000/health -UseBasicParsing -TimeoutSec 2 | Out-Null
+    Invoke-WebRequest http://127.0.0.1:8000/health -UseBasicParsing -TimeoutSec 2 | Out-Null
     return $true
   } catch {
     return $false
